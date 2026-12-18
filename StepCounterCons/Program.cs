@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace StepCounterCons
 {
@@ -25,6 +26,7 @@ namespace StepCounterCons
                 Console.WriteLine("4. Удалить запись");
                 Console.WriteLine("5. Топ дней по шагам");
                 Console.WriteLine("6. Среднее количество шагов");
+                Console.WriteLine("7. Общая дистанция");
                 Console.WriteLine("0. Выход");
 
                 string choice = Console.ReadLine();
@@ -53,6 +55,10 @@ namespace StepCounterCons
 
                     case "6":
                         AverageStepsMenu();
+                        break;
+
+                    case "7":
+                        TotalDistanceMenu();
                         break;
 
                     case "0":
@@ -120,6 +126,15 @@ namespace StepCounterCons
             Console.Write("Введите дату: ");
             string date = Console.ReadLine();
 
+            if (!DateTime.TryParse(date, out DateTime correctDate))
+            {
+                Console.WriteLine("Введите корректную дату.");
+                ContinueMenu();
+                return;
+            }
+
+
+
             if (string.IsNullOrWhiteSpace(date))
             {
                 Console.WriteLine("Дата не может быть пустой.");
@@ -161,6 +176,13 @@ namespace StepCounterCons
                 return;
             }
 
+            if (id <= 0 || distance < 0 || calories < 0)
+            {
+                Console.WriteLine("Номер должен быть больше 0, а расстояние и калории не могут быть отрицательными.");
+                ContinueMenu();
+                return;
+            }
+
             logic.AddRecord(id, date, steps, distance, calories);
 
             Console.WriteLine("Запись добавлена.");
@@ -173,6 +195,27 @@ namespace StepCounterCons
         static void UpdateRecordMenu()
         {
             Console.Clear();
+
+
+            List<StepRecord> records = logic.GetAll();
+
+            if (records.Count == 0)
+            {
+                Console.WriteLine("Записей пока нет.");
+                ContinueMenu();
+                return;
+            }
+
+            Console.WriteLine("Список записей:");
+
+            foreach (StepRecord record in records)
+            {
+                Console.WriteLine(
+                    $"{record.Id} | {record.Date} | {record.Steps} шагов | {record.Distance} км | {record.Calories} калорий");
+            }
+
+            Console.WriteLine();
+
 
             Console.Write("Введите номер записи: ");
 
@@ -192,6 +235,22 @@ namespace StepCounterCons
 
             Console.Write("Введите новую дату: ");
             string date = Console.ReadLine();
+
+
+            if (!DateTime.TryParse(date, out DateTime correctDate))
+            {
+                Console.WriteLine("Введите корректную дату.");
+                ContinueMenu();
+                return;
+            }
+
+
+            if (string.IsNullOrWhiteSpace(date))
+            {
+                Console.WriteLine("Дата не может быть пустой.");
+                ContinueMenu();
+                return;
+            }
 
             Console.Write("Введите новое количество шагов: ");
 
@@ -220,6 +279,14 @@ namespace StepCounterCons
                 return;
             }
 
+            if (steps < 0 || distance < 0 || calories < 0)
+            {
+                Console.WriteLine("Значения не могут быть отрицательными.");
+                ContinueMenu();
+                return;
+            }
+
+
             logic.UpdateRecord(id, date, steps, distance, calories);
 
             Console.WriteLine("Запись изменена.");
@@ -232,6 +299,27 @@ namespace StepCounterCons
         static void DeleteRecordMenu()
         {
             Console.Clear();
+
+
+            List<StepRecord> records = logic.GetAll();
+
+            if (records.Count == 0)
+            {
+                Console.WriteLine("Записей пока нет.");
+                ContinueMenu();
+                return;
+            }
+
+            Console.WriteLine("Список записей:");
+
+            foreach (StepRecord record in records)
+            {
+                Console.WriteLine(
+                    $"{record.Id} | {record.Date} | {record.Steps} шагов | {record.Distance} км | {record.Calories} калорий");
+            }
+
+            Console.WriteLine();
+
 
             Console.Write("Введите номер записи: ");
 
@@ -292,5 +380,26 @@ namespace StepCounterCons
 
             ContinueMenu();
         }
+        /// <summary>
+        /// Подсчитывает общую пройденную дистанцию за все записи.
+        /// </summary>
+        static void TotalDistanceMenu()
+        {
+            Console.Clear();
+
+            if (logic.GetAll().Count == 0)
+            {
+                Console.WriteLine("Записи еще не добавлены.");
+                ContinueMenu();
+                return;
+            }
+
+            double total = logic.TotalDistance();
+
+            Console.WriteLine("Общая дистанция: " + total.ToString("F2") + " км");
+
+            ContinueMenu();
+        }
+
     }
 }

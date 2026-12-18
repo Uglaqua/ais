@@ -7,9 +7,6 @@ using System.Threading.Tasks;
 
 namespace BusinessLogical
 {
-    /// <summary>
-    /// содержит бизнес-логику для работы с записями
-    /// </summary>
     public class Logic
     {
         private List<StepRecord> records = new List<StepRecord>();
@@ -127,5 +124,21 @@ namespace BusinessLogical
 
             return totalSteps / records.Count;
         }
+        /// <summary>
+        /// Подсчитывает общую пройденную дистанцию за все записи.
+        /// </summary>
+        public double TotalDistance()
+        {
+            double total = 0;
+
+            foreach (StepRecord record in records)
+            {
+                total += record.Distance;
+            }
+
+            return total;
+        }
+
     }
+
 }

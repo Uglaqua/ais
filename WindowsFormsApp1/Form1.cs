@@ -32,15 +32,55 @@ namespace WindowsFormsApp1
         }
         private void buttonAdd_Click(object sender, EventArgs e)
         {
-            int id = int.Parse(textBoxId.Text);
+            if (!int.TryParse(textBoxId.Text, out int id))
+            {
+                MessageBox.Show("Номер записи должен быть числом");
+                return;
+            }
+
             string date = textBoxDate.Text;
-            int steps = int.Parse(textBoxSteps.Text);
-            double distance = double.Parse(textBoxDistance.Text);
-            double calories = double.Parse(textBoxCalories.Text);
+
+
+            if (!DateTime.TryParse(date, out DateTime correctDate))
+            {
+                MessageBox.Show("Введите корректную дату");
+                return;
+            }
+
+
+            if (!int.TryParse(textBoxSteps.Text, out int steps))
+            {
+                MessageBox.Show("Количество шагов должно быть числом");
+                return;
+            }
+
+            if (!double.TryParse(textBoxDistance.Text, out double distance))
+            {
+                MessageBox.Show("Расстояние должно быть числом");
+                return;
+            }
+
+            if (!double.TryParse(textBoxCalories.Text, out double calories))
+            {
+                MessageBox.Show("Калории должны быть числом");
+                return;
+            }
 
             if (logic.SearchRecord(id))
             {
                 MessageBox.Show("Запись с таким номером уже существует");
+                return;
+            }
+
+            if (id <= 0)
+            {
+                MessageBox.Show("Номер записи должен быть больше 0");
+                return;
+            }
+
+            if (steps < 0 || distance < 0 || calories < 0)
+            {
+                MessageBox.Show("Шаги, расстояние и калории не могут быть отрицательными");
                 return;
             }
 
@@ -49,16 +89,62 @@ namespace WindowsFormsApp1
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = logic.GetAll();
 
+            textBoxId.Clear();
+            textBoxDate.Clear();
+            textBoxSteps.Clear();
+            textBoxDistance.Clear();
+            textBoxCalories.Clear();
+
             MessageBox.Show("Запись добавлена");
         }
 
         private void buttonUpdate_Click(object sender, EventArgs e)
         {
-            int id = int.Parse(textBoxId.Text);
+            if (string.IsNullOrWhiteSpace(textBoxId.Text) || string.IsNullOrWhiteSpace(textBoxDate.Text) || string.IsNullOrWhiteSpace(textBoxSteps.Text) || string.IsNullOrWhiteSpace(textBoxDistance.Text) || string.IsNullOrWhiteSpace(textBoxCalories.Text))
+            {
+                MessageBox.Show("Заполните все поля");
+                return;
+            }
+
+            if (!int.TryParse(textBoxId.Text, out int id))
+            {
+                MessageBox.Show("Номер записи должен быть числом");
+                return;
+            }
+
             string date = textBoxDate.Text;
-            int steps = int.Parse(textBoxSteps.Text);
-            double distance = double.Parse(textBoxDistance.Text);
-            double calories = double.Parse(textBoxCalories.Text);
+
+
+            if (!DateTime.TryParse(date, out DateTime correctDate))
+            {
+                MessageBox.Show("Введите корректную дату");
+                return;
+            }
+
+
+            if (!int.TryParse(textBoxSteps.Text, out int steps))
+            {
+                MessageBox.Show("Количество шагов должно быть числом");
+                return;
+            }
+
+            if (!double.TryParse(textBoxDistance.Text, out double distance))
+            {
+                MessageBox.Show("Расстояние должно быть числом");
+                return;
+            }
+
+            if (!double.TryParse(textBoxCalories.Text, out double calories))
+            {
+                MessageBox.Show("Калории должны быть числом");
+                return;
+            }
+
+            if (id <= 0 || steps < 0 || distance < 0 || calories < 0)
+            {
+                MessageBox.Show("Введите правильные числовые значения");
+                return;
+            }
 
             if (!logic.SearchRecord(id))
             {
@@ -76,7 +162,17 @@ namespace WindowsFormsApp1
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
-            int id = int.Parse(textBoxId.Text);
+            if (!int.TryParse(textBoxId.Text, out int id))
+            {
+                MessageBox.Show("Введите номер записи числом");
+                return;
+            }
+
+            if (id <= 0)
+            {
+                MessageBox.Show("Номер записи должен быть больше 0");
+                return;
+            }
 
             if (!logic.SearchRecord(id))
             {
@@ -117,6 +213,20 @@ namespace WindowsFormsApp1
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+
+        }
+
+        private void buttonTotalDistance_Click(object sender, EventArgs e)
+        {
+
+            if (logic.GetAll().Count == 0)
+            {
+                MessageBox.Show("Записи еще не добавлены");
+                return;
+            }
+
+            Form2 form2 = new Form2(logic, Form2.Mode.TotalDistance);
+            form2.ShowDialog();
 
         }
     }

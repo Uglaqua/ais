@@ -36,28 +36,36 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.BackgroundColor = System.Drawing.Color.Linen;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(33, 12);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(726, 330);
+            this.dataGridView1.Size = new System.Drawing.Size(728, 340);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // labelAverage
             // 
             this.labelAverage.AutoSize = true;
-            this.labelAverage.Location = new System.Drawing.Point(30, 355);
+            this.labelAverage.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelAverage.ForeColor = System.Drawing.Color.Black;
+            this.labelAverage.Location = new System.Drawing.Point(30, 367);
             this.labelAverage.Name = "labelAverage";
-            this.labelAverage.Size = new System.Drawing.Size(189, 16);
+            this.labelAverage.Size = new System.Drawing.Size(214, 16);
             this.labelAverage.TabIndex = 1;
             this.labelAverage.Text = "Среднее количество шагов:";
             // 
             // buttonBack
             // 
-            this.buttonBack.Location = new System.Drawing.Point(314, 394);
+            this.buttonBack.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.buttonBack.Font = new System.Drawing.Font("Elephant", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonBack.ForeColor = System.Drawing.Color.IndianRed;
+            this.buttonBack.Location = new System.Drawing.Point(294, 396);
             this.buttonBack.Name = "buttonBack";
             this.buttonBack.Size = new System.Drawing.Size(125, 23);
             this.buttonBack.TabIndex = 2;

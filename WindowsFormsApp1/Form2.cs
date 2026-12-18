@@ -16,7 +16,9 @@ namespace WindowsFormsApp1
         public enum Mode
         {
             Top,
-            Average
+            Average,
+
+            TotalDistance
         }
 
         private Logic logic;
@@ -36,10 +38,19 @@ namespace WindowsFormsApp1
                 labelAverage.Visible = false;
                 dataGridView1.DataSource = logic.TopSteps();
             }
-            else
+            else if (mode == Mode.Average)
             {
                 dataGridView1.Visible = false;
-                labelAverage.Text = "Среднее количество шагов: " + logic.AverageSteps();
+
+                labelAverage.Text =
+                    "Среднее количество шагов: " + logic.AverageSteps();
+            }
+            else if (mode == Mode.TotalDistance)
+            {
+                dataGridView1.Visible = false;
+
+                labelAverage.Text =
+                    "Общая дистанция: " + logic.TotalDistance().ToString("F2") + " км";
             }
         }
 
