@@ -1,4 +1,6 @@
-﻿using System;
+﻿using BusinessLogical;
+using System;
+using Model;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,27 +9,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BusinessLogical;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Ninject;
 
 namespace WindowsFormsApp1
 {
     public partial class Form1 : Form
     {
-        private Logic logic = new Logic();
+        private IStepCrudService _crudService;
+        private IStepBusinessService _businessService;
+        private void UpdateList()
+        {
+            dataGridView1.DataSource = null;
+            dataGridView1.DataSource = _businessService.GetAll();
+        }
         public Form1()
         {
             InitializeComponent();
-        }
+            IKernel kernel = new StandardKernel(new SimpleConfigModule());
+            _crudService = kernel.Get<IStepCrudService>();
+            _businessService = kernel.Get<IStepBusinessService>();
 
+            UpdateList();
+        }
         private void button6_Click(object sender, EventArgs e)
         {
-            if (logic.GetAll().Count == 0)
+            if (_businessService.GetAll().Count == 0)
             {
                 MessageBox.Show("Записи еще не добавлены");
                 return;
             }
 
-            Form2 form2 = new Form2(logic, Form2.Mode.Average);
+            Form2 form2 = new Form2(_businessService, Form2.Mode.Average);
             form2.ShowDialog();
         }
         private void buttonAdd_Click(object sender, EventArgs e)
@@ -37,9 +50,7 @@ namespace WindowsFormsApp1
                 MessageBox.Show("Номер записи должен быть числом");
                 return;
             }
-
             string date = textBoxDate.Text;
-
 
             if (!DateTime.TryParse(date, out DateTime correctDate))
             {
@@ -66,7 +77,7 @@ namespace WindowsFormsApp1
                 return;
             }
 
-            if (logic.SearchRecord(id))
+            if (_crudService.SearchRecord(id))
             {
                 MessageBox.Show("Запись с таким номером уже существует");
                 return;
@@ -84,10 +95,10 @@ namespace WindowsFormsApp1
                 return;
             }
 
-            logic.AddRecord(id, date, steps, distance, calories);
+            _crudService.AddRecord(id, date, steps, distance, calories);
 
             dataGridView1.DataSource = null;
-            dataGridView1.DataSource = logic.GetAll();
+            dataGridView1.DataSource = _businessService.GetAll();
 
             textBoxId.Clear();
             textBoxDate.Clear();
@@ -97,7 +108,6 @@ namespace WindowsFormsApp1
 
             MessageBox.Show("Запись добавлена");
         }
-
         private void buttonUpdate_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBoxId.Text) || string.IsNullOrWhiteSpace(textBoxDate.Text) || string.IsNullOrWhiteSpace(textBoxSteps.Text) || string.IsNullOrWhiteSpace(textBoxDistance.Text) || string.IsNullOrWhiteSpace(textBoxCalories.Text))
@@ -146,20 +156,19 @@ namespace WindowsFormsApp1
                 return;
             }
 
-            if (!logic.SearchRecord(id))
+            if (!_crudService.SearchRecord(id))
             {
                 MessageBox.Show("Запись с таким номером не найдена");
                 return;
             }
 
-            logic.UpdateRecord(id, date, steps, distance, calories);
+            _crudService.UpdateRecord(id, date, steps, distance, calories);
 
             dataGridView1.DataSource = null;
-            dataGridView1.DataSource = logic.GetAll();
+            dataGridView1.DataSource = _businessService.GetAll();
 
             MessageBox.Show("Запись изменена");
         }
-
         private void buttonDelete_Click(object sender, EventArgs e)
         {
             if (!int.TryParse(textBoxId.Text, out int id))
@@ -174,38 +183,35 @@ namespace WindowsFormsApp1
                 return;
             }
 
-            if (!logic.SearchRecord(id))
+            if (!_crudService.SearchRecord(id))
             {
                 MessageBox.Show("Запись с таким номером не найдена");
                 return;
             }
 
-            logic.RemoveRecord(id);
+            _crudService.RemoveRecord(id);
 
             dataGridView1.DataSource = null;
-            dataGridView1.DataSource = logic.GetAll();
+            dataGridView1.DataSource = _businessService.GetAll();
 
             MessageBox.Show("Запись удалена");
         }
-
         private void buttonShow_Click(object sender, EventArgs e)
         {
             dataGridView1.DataSource = null;
-            dataGridView1.DataSource = logic.GetAll();
+            dataGridView1.DataSource = _businessService.GetAll();
         }
-
         private void buttonTop_Click(object sender, EventArgs e)
         {
-            if (logic.GetAll().Count == 0)
+            if (_businessService.GetAll().Count == 0)
             {
                 MessageBox.Show("Записи еще не добавлены");
                 return;
             }
 
-            Form2 form2 = new Form2(logic, Form2.Mode.Top);
+            Form2 form2 = new Form2(_businessService, Form2.Mode.Top);
             form2.ShowDialog();
         }
-
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -219,13 +225,13 @@ namespace WindowsFormsApp1
         private void buttonTotalDistance_Click(object sender, EventArgs e)
         {
 
-            if (logic.GetAll().Count == 0)
+            if (_businessService.GetAll().Count == 0)
             {
                 MessageBox.Show("Записи еще не добавлены");
                 return;
             }
 
-            Form2 form2 = new Form2(logic, Form2.Mode.TotalDistance);
+            Form2 form2 = new Form2(_businessService, Form2.Mode.TotalDistance);
             form2.ShowDialog();
 
         }

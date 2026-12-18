@@ -1,26 +1,32 @@
 ﻿using Model;
-using System;
+using DataLayer;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogical
 {
-    public class Logic
+    public class StepCrudService : IStepCrudService
     {
-        private List<StepRecord> records = new List<StepRecord>();
+        private IRepository<StepRecord> _repository;
+        IStepBusinessService _businessService;
+
+        public StepCrudService(IRepository<StepRecord> repository, IStepBusinessService b)
+        {
+            _repository = repository;
+            _businessService = b;
+        }
+
 
         /// <summary>
         /// добавляет новую запись
         /// </summary>
-
-        public void AddRecord(
-            int id,
-            string date,
-            int steps,
-            double distance,
-            double calories)
+        /// <param name="id">ID записи</param>
+        /// <param name="date">дата записи</param>
+        /// <param name="steps">кол-го пройденных шагов</param>
+        /// <param name="distance">пройденное расстояние в км</param>
+        /// <param name="calories">кол-го потраченных калорий</param>
+        public void AddRecord(int id, string date, int steps, double distance, double calories)
         {
             StepRecord record = new StepRecord()
             {
@@ -31,114 +37,54 @@ namespace BusinessLogical
                 Calories = calories
             };
 
-            records.Add(record);
+            _repository.Create(record);
         }
 
         /// <summary>
-        /// возвращает все записи
+        /// проверяет существование записи по ID
         /// </summary>
-        public List<StepRecord> GetAll()
-        {
-            return new List<StepRecord>(records);
-        }
-
-        /// <summary>
-        /// проверка существования записи
-        /// </summary>
+        /// <param name="id">ID проверяемой записи</param>
+        /// <returns>true - если запись существует, иначе false</returns>
 
         public bool SearchRecord(int id)
         {
-            foreach (StepRecord record in records)
-            {
-                if (record.Id == id)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return _repository.Get(id) != null;
         }
 
         /// <summary>
-        /// удаление записи
+        /// удаляет запись по ID
         /// </summary>
+        /// <param name="id">ID удаляемой записи</param>
         public void RemoveRecord(int id)
         {
-            for (int i = 0; i < records.Count; i++)
-            {
-                if (records[i].Id == id)
-                {
-                    records.RemoveAt(i);
-                    return;
-                }
-            }
+            _repository.Delete(id);
         }
 
         /// <summary>
-        /// изменение записи
+        /// изменяет данные существующей записи
         /// </summary>
-        public void UpdateRecord(
-            int id,
-            string date,
-            int steps,
-            double distance,
-            double calories)
+        /// <param name="id">ID изменяемой записи</param>
+        /// <param name="date">новая дата записи</param>
+        /// <param name="steps">новое кол-го шагов</param>
+        /// <param name="distance">новое пройденное расстояние в км</param>
+        /// <param name="calories">новое кол-го потраченных калорий</param>
+        public void UpdateRecord(int id, string date, int steps, double distance, double calories)
         {
-            foreach (StepRecord record in records)
+            StepRecord record = new StepRecord
             {
-                if (record.Id == id)
-                {
-                    record.Date = date;
-                    record.Steps = steps;
-                    record.Distance = distance;
-                    record.Calories = calories;
-
-                    return;
-                }
-            }
-        }
-        /// <summary>
-        /// возвращает записи, от большего кол-ва шагов к меньшему.
-        /// </summary>
-        public List<StepRecord> TopSteps()
-        {
-            return records.OrderByDescending(record => record.Steps).ToList();
+                Id = id,
+                Date = date,
+                Steps = steps,
+                Distance = distance,
+                Calories = calories
+            };
+            _repository.Update(record);
         }
 
         /// <summary>
-        /// вычисляет среднее кол-во шагов за все дни
+        /// вычисляет среднее кол-го шагов за все дни
         /// </summary>
-        public double AverageSteps()
-        {
-            if (records.Count == 0)
-            {
-                return 0;
-            }
-
-            double totalSteps = 0;
-
-            foreach (StepRecord record in records)
-            {
-                totalSteps += record.Steps;
-            }
-
-            return totalSteps / records.Count;
-        }
-        /// <summary>
-        /// Подсчитывает общую пройденную дистанцию за все записи.
-        /// </summary>
-        public double TotalDistance()
-        {
-            double total = 0;
-
-            foreach (StepRecord record in records)
-            {
-                total += record.Distance;
-            }
-
-            return total;
-        }
-
+        /// <returns>среднее кол-го шагов или 0 (если записей нет)</returns>
+        public double AverageSteps() => _businessService.AverageSteps();
     }
-
 }

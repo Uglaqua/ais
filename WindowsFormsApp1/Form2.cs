@@ -21,13 +21,13 @@ namespace WindowsFormsApp1
             TotalDistance
         }
 
-        private Logic logic;
+        private IStepBusinessService _businessService;
         private Mode mode;
-        public Form2(Logic logic1, Mode mode)
+        public Form2(IStepBusinessService businessService, Mode mode)
         {
             InitializeComponent();
 
-            logic = logic1;
+            _businessService = businessService;
             this.mode = mode;
         }
 
@@ -36,21 +36,21 @@ namespace WindowsFormsApp1
             if (mode == Mode.Top)
             {
                 labelAverage.Visible = false;
-                dataGridView1.DataSource = logic.TopSteps();
+                dataGridView1.DataSource = _businessService.TopSteps();
             }
             else if (mode == Mode.Average)
             {
                 dataGridView1.Visible = false;
 
                 labelAverage.Text =
-                    "Среднее количество шагов: " + logic.AverageSteps();
+                    "Среднее количество шагов: " + _businessService.AverageSteps();
             }
             else if (mode == Mode.TotalDistance)
             {
                 dataGridView1.Visible = false;
 
                 labelAverage.Text =
-                    "Общая дистанция: " + logic.TotalDistance().ToString("F2") + " км";
+                    "Общая дистанция: " + _businessService.TotalDistance().ToString("F2") + " км";
             }
         }
 
