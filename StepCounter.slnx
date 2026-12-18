@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BusinessLogical/BusinessLogical.csproj" Id="d41332b4-ffd7-4f2a-91e0-dd67411fcf5f" />
+  <Project Path="Model/Model.csproj" Id="73b773b5-da1f-44a4-bdf9-990726ba224a" />
+  <Project Path="StepCounterCons/StepCounterCons.csproj" Id="79f0936d-0e10-43de-8a0a-b19aa3c845bd" />
+  <Project Path="WindowsFormsApp1/WindowsFormsApp1.csproj" Id="458ecdbf-0fb9-4e84-968b-ab8b2569f94a" />
+</Solution>
