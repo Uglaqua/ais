@@ -1,67 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using BusinessLogical;
+using Shared;
 
 namespace WindowsFormsApp1
 {
     public partial class Form2 : Form
     {
-        public enum Mode
-        {
-            Top,
-            Average,
-
-            TotalDistance
-        }
-
-        private IStepBusinessService _businessService;
-        private Mode mode;
-        public Form2(IStepBusinessService businessService, Mode mode)
+        public Form2()
         {
             InitializeComponent();
-
-            _businessService = businessService;
-            this.mode = mode;
+            StartPosition = FormStartPosition.CenterParent;
         }
 
-        private void Form2_Load(object sender, EventArgs e)
+        public void DisplayTop(List<StepRecordDto> records)
         {
-            if (mode == Mode.Top)
-            {
-                labelAverage.Visible = false;
-                dataGridView1.DataSource = _businessService.TopSteps();
-            }
-            else if (mode == Mode.Average)
-            {
-                dataGridView1.Visible = false;
+            Text = "Топ дней по шагам";
+            labelAverage.Visible = false;
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.DataSource = records;
+        }
 
-                labelAverage.Text =
-                    "Среднее количество шагов: " + _businessService.AverageSteps();
-            }
-            else if (mode == Mode.TotalDistance)
-            {
-                dataGridView1.Visible = false;
-
-                labelAverage.Text =
-                    "Общая дистанция: " + _businessService.TotalDistance().ToString("F2") + " км";
-            }
+        public void DisplayResult(string title, string result)
+        {
+            Text = title;
+            dataGridView1.Visible = false;
+            labelAverage.Text = title + ": " + result;
+            labelAverage.Top = 25;
+            buttonBack.Top = labelAverage.Bottom + 25;
+            ClientSize = new System.Drawing.Size(
+                Math.Max(360, labelAverage.Right + 30), buttonBack.Bottom + 20);
+            buttonBack.Left = (ClientSize.Width - buttonBack.Width) / 2;
+            buttonBack.Top = ClientSize.Height - buttonBack.Height - 20;
         }
 
         private void buttonBack_Click(object sender, EventArgs e)
         {
             Close();
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
     }
 }

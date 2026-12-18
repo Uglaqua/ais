@@ -1,6 +1,5 @@
 ﻿using Dapper;
 using Model;
-using DataLayer;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -11,18 +10,14 @@ namespace DataLayer
     /// <summary>
     /// реализует операции с бд с помощью Dapper
     /// </summary>
-    /// <typeparam name="T">тип сущности, с которой работает репозиторий</typeparam>
     public class DapperRepository : IRepository<StepRecord>
     {
         /// <summary>
         /// подключение к бд
         /// </summary>
-        string ConnectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\sterr\\Desktop\\StepCounter (7)\\StepCounter\\DataLayer\\Database1.mdf\";Integrated Security=True";
+        private readonly string ConnectionString =
+            System.Configuration.ConfigurationManager.ConnectionStrings["StepCounter"].ConnectionString;
 
-        /// <summary>
-        ///  получает все записи из таблицы StepRecords
-        /// </summary>
-        /// <returns>коллекция объектов типа T</returns>
         public IEnumerable<StepRecord> GetList()
         {
             using (IDbConnection db = new SqlConnection(ConnectionString))

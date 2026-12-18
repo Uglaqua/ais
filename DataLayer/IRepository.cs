@@ -5,16 +5,17 @@ namespace DataLayer
 {
     public interface IRepository<T>
         where T : class, IDomainObject
-    {   /// <summary>
-        /// возращает список обектов
+    {
+        /// <summary>
+        /// возвращает список объектов
         /// </summary>
-        /// <returns>список обектов (IEnumerable<T>).</returns>
+        /// <returns>список объектов (IEnumerable<T>).</returns>
         IEnumerable<T> GetList();
         /// <summary>
-        /// возращает объект
+        /// возвращает объект
         /// </summary>
-        /// <param name="id">ID запис</param>
-        /// <returns>true — объект типа T</returns>
+        /// <param name="id">ID записи</param>
+        /// <returns>Объект типа T или null</returns>
         T Get(int id);
         /// <summary>
         /// создает объект
@@ -22,7 +23,7 @@ namespace DataLayer
         /// <param name="item">объект для создания</param>
         void Create(T item);
         /// <summary>
-        /// обновяет данные объекта
+        /// обновляет данные объекта
         /// </summary>
         /// <param name="item">объект для обновления</param>
         void Update(T item);

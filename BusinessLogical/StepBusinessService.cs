@@ -1,10 +1,7 @@
 ﻿using DataLayer;
 using Model;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogical
 {
@@ -13,7 +10,9 @@ namespace BusinessLogical
         private readonly IRepository<StepRecord> _repository;
 
         public StepBusinessService(IRepository<StepRecord> repository)
-        {  _repository = repository; }
+        {
+            _repository = repository;
+        }
 
         public List<StepRecord> GetAll()
         {

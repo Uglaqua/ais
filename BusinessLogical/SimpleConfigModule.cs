@@ -1,14 +1,6 @@
 ﻿using DataLayer;
 using Ninject.Modules;
-using BusinessLogical;
 using Model;
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 
 namespace BusinessLogical
 {

@@ -8,7 +8,7 @@ namespace DataLayer
     /// </summary>
     /// <typeparam name="T">тип сущности, с которой работает репозиторий</typeparam>
     public class EntityRepository<T> :
-        IRepository<T> where T : class, IDomainObject
+        IRepository<T>, System.IDisposable where T : class, IDomainObject
     {
         /// <summary>
         /// контекст для взаимодействия с бд
@@ -30,8 +30,8 @@ namespace DataLayer
         /// <returns>найденный объект или null (если запись отсутствует)</returns>
         public T Get(int id)
         {
-            T seacrhobj = _stepDbContext.Set<T>().Find(id);
-            return seacrhobj;
+            T entity = _stepDbContext.Set<T>().Find(id);
+            return entity;
         }
 
         /// <summary>

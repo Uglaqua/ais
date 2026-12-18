@@ -1,11 +1,4 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BusinessLogical
+﻿namespace BusinessLogical
 {
     public interface IStepCrudService
     {
@@ -20,7 +13,7 @@ namespace BusinessLogical
         void AddRecord(int id, string date, int steps, double distance, double calories);
 
         /// <summary>
-        /// Изменяет существующую запись о шага
+        /// Изменяет существующую запись о шагах
         /// </summary>
         /// <param name="id">Номер изменяемой записи</param>
         /// <param name="date">Новая дата записи</param>
