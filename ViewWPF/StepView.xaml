@@ -1,0 +1,189 @@
+﻿<local:BaseView x:Class="ViewWPF.StepView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:ViewWPF"
+    Title="StepCounter — Счётчик шагов" Language="ru-RU"
+    Width="980" Height="610" MinWidth="850" MinHeight="540"
+    WindowStartupLocation="CenterScreen" Background="#F1F5F8"
+    FontFamily="Segoe UI" FontSize="14" Foreground="#193348">
+    <local:BaseView.Resources>
+        <Style TargetType="{x:Type local:ActionButton}">
+            <Setter Property="Background" Value="#E6EEF4"/>
+            <Setter Property="Foreground" Value="#193348"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="6" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="#B6C9D6"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+            <Style.Triggers>
+                <Trigger Property="IsReadOnly" Value="True">
+                    <Setter Property="Background" Value="#EDF2F6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="18,14"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#EAF0F5"/>
+            <Setter Property="Foreground" Value="#415F72"/>
+            <Setter Property="Padding" Value="8,9"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="TableText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </local:BaseView.Resources>
+
+    <Grid Margin="22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,14">
+            <Border Background="#08766A" CornerRadius="9" Width="38" Height="38">
+                <Path Stroke="White" StrokeThickness="2.4" StrokeLineJoin="Round"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Data="M 1,20 H 8 V 14 H 15 V 8 H 22 V 2"/>
+            </Border>
+            <TextBlock Text="Счётчик шагов" FontWeight="SemiBold" FontSize="25"
+                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <UniformGrid Columns="2" Margin="0,0,0,14">
+                <Border Style="{StaticResource PanelStyle}" Margin="0,0,7,0">
+                    <StackPanel>
+                        <TextBlock Text="Среднее число шагов" Foreground="#486277"/>
+                        <TextBlock Text="{Binding AverageSteps, StringFormat={}{0:N1}}"
+                                   FontSize="25" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource PanelStyle}" Background="#D6F1E9" Margin="7,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Общая дистанция" Foreground="#235F55"/>
+                        <TextBlock Text="{Binding TotalDistance, StringFormat={}{0:N2} км}"
+                                   FontSize="25" FontWeight="SemiBold" Foreground="#075F54" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Grid.Row="1" Style="{StaticResource PanelStyle}" Padding="14">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <local:ActionButton Content="Все записи"
+                                ClickAction="{Binding ShowAllAction}" Margin="0,0,8,0"/>
+                            <local:ActionButton Content="Топ по шагам"
+                                ClickAction="{Binding TopAction}"/>
+                        </StackPanel>
+                        <TextBlock Text="Журнал" VerticalAlignment="Center" FontSize="19" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <Grid>
+                        <DataGrid ItemsSource="{Binding Records}" SelectedItem="{Binding SelectedRecord, Mode=TwoWay}"
+                                  SelectionMode="Single" SelectionUnit="FullRow" IsSynchronizedWithCurrentItem="False"
+                                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
+                                  CanUserReorderColumns="False" RowHeight="35" GridLinesVisibility="None"
+                                  BorderThickness="0" Background="White" AlternatingRowBackground="#F5F8FA">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="0.75*" ElementStyle="{StaticResource TableText}"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="1.25*" ElementStyle="{StaticResource TableText}"/>
+                                <DataGridTextColumn Header="Шаги" Binding="{Binding Steps}" Width="*" ElementStyle="{StaticResource TableText}"/>
+                                <DataGridTextColumn Header="Км" Binding="{Binding Distance, StringFormat={}{0:N2}}" Width="*" ElementStyle="{StaticResource TableText}"/>
+                                <DataGridTextColumn Header="Ккал" Binding="{Binding Calories, StringFormat={}{0:0.##}}" Width="*" ElementStyle="{StaticResource TableText}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="В журнале пока нет записей" Foreground="#526E80"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding RecordCount}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource PanelStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{Binding EditorTitle}" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Text="Номер записи"/>
+                    <TextBox Text="{Binding IdText, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsEditing}"/>
+                    <TextBlock Text="Дата (ДД.ММ.ГГГГ)"/>
+                    <TextBox Text="{Binding DateText, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Количество шагов"/>
+                    <TextBox Text="{Binding StepsText, UpdateSourceTrigger=PropertyChanged}"/>
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,5,0">
+                            <TextBlock Text="Дистанция, км"/>
+                            <TextBox Text="{Binding DistanceText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Margin="5,0,0,0">
+                            <TextBlock Text="Энергия, ккал"/>
+                            <TextBox Text="{Binding CaloriesText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="2" Margin="0,9,0,0">
+                        <local:ActionButton Content="Добавить"
+                                ClickAction="{Binding AddAction}"
+                                IsEnabled="{Binding CanAdd}" Margin="0,0,5,8" Background="#08766A" Foreground="White"/>
+                        <local:ActionButton Content="Изменить"
+                                ClickAction="{Binding UpdateAction}"
+                                IsEnabled="{Binding IsEditing}" Margin="5,0,0,8" Background="#254E6C" Foreground="White"/>
+                        <local:ActionButton Content="Очистить"
+                                ClickAction="{Binding ClearAction}" Margin="0,0,5,0"/>
+                        <local:ActionButton Content="Удалить"
+                                ClickAction="{Binding DeleteAction}"
+                                IsEnabled="{Binding IsEditing}" Margin="5,0,0,0" Background="#FCE7E6" Foreground="#992E29"/>
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Message}" Margin="2,12,0,0"
+                   Foreground="#34546A" TextWrapping="Wrap" MaxHeight="54" TextTrimming="CharacterEllipsis"
+                   ToolTip="{Binding Message}"/>
+    </Grid>
+</local:BaseView>
